@@ -149,7 +149,7 @@ class MainActivity : Activity() {
         sheet.addView(searchRow)
 
         sheet.addView(protectionCard())
-        sheet.addView(setupCard())
+        sheet.addView(buildSetupCard())
 
         appRows = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -251,7 +251,7 @@ class MainActivity : Activity() {
         )
     }
 
-    private fun setupCard(): LinearLayout {
+    private fun buildSetupCard(): LinearLayout {
         val card = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             background = getDrawable(R.drawable.bg_light_card)
