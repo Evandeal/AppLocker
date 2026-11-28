@@ -1,0 +1,10 @@
+<resources>
+    <color name="background">#0F1115</color>
+    <color name="surface">#1A1D24</color>
+    <color name="surface_raised">#222630</color>
+    <color name="accent">#3B82F6</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_muted">#9AA3B2</color>
+    <color name="error">#F87171</color>
+    <color name="switch_track">#414754</color>
+</resources>
