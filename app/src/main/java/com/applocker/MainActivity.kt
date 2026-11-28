@@ -19,6 +19,7 @@ import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.widget.*
+import androidx.core.view.ViewCompat
 
 class MainActivity : Activity() {
     private val apps = mutableListOf<AppEntry>()
@@ -163,6 +164,24 @@ class MainActivity : Activity() {
             ViewGroup.LayoutParams.MATCH_PARENT
         ).apply { topMargin = dp(154) })
         setContentView(root)
+        ViewCompat.setOnApplyWindowInsetsListener(root) { _, windowInsets ->
+            val insetTop = windowInsets.systemWindowInsetTop
+            val insetBottom = windowInsets.systemWindowInsetBottom
+            val insetLeft = windowInsets.systemWindowInsetLeft
+            val insetRight = windowInsets.systemWindowInsetRight
+            header.setPadding(dp(22) + insetLeft, dp(28) + insetTop, dp(22) + insetRight, dp(80))
+            (header.layoutParams as FrameLayout.LayoutParams).height = dp(226) + insetTop
+            (scroll.layoutParams as FrameLayout.LayoutParams).apply {
+                topMargin = dp(154) + insetTop
+                leftMargin = insetLeft
+                rightMargin = insetRight
+            }
+            scroll.setPadding(0, 0, 0, insetBottom)
+            header.requestLayout()
+            scroll.requestLayout()
+            windowInsets
+        }
+        ViewCompat.requestApplyInsets(root)
 
         loadApps()
         searchBox.addTextChangedListener(object : TextWatcher {

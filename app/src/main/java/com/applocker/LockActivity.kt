@@ -17,6 +17,7 @@ import androidx.activity.OnBackPressedCallback
 import androidx.biometric.BiometricManager
 import androidx.biometric.BiometricPrompt
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
 import androidx.fragment.app.FragmentActivity
 
 class LockActivity : FragmentActivity() {
@@ -140,6 +141,16 @@ class LockActivity : FragmentActivity() {
         root.addView(keypad)
 
         setContentView(root)
+        ViewCompat.setOnApplyWindowInsetsListener(root) { view, windowInsets ->
+            view.setPadding(
+                dp(24) + windowInsets.systemWindowInsetLeft,
+                dp(34) + windowInsets.systemWindowInsetTop,
+                dp(24) + windowInsets.systemWindowInsetRight,
+                dp(18) + windowInsets.systemWindowInsetBottom
+            )
+            windowInsets
+        }
+        ViewCompat.requestApplyInsets(root)
         askBiometric()
     }
 

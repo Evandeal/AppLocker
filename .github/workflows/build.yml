@@ -8,9 +8,26 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
-        with: { gradle-version: 8.7 }
+        with: { gradle-version: 8.13 }
       - run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: AppLocker-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+      - name: Decode upload keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/upload-keystore.jks"
+          chmod 600 "$RUNNER_TEMP/upload-keystore.jks"
+      - name: Build release bundle
+        env:
+          KEYSTORE_PATH: ${{ runner.temp }}/upload-keystore.jks
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: gradle bundleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AppLocker-release-aab
+          path: app/build/outputs/bundle/release/app-release.aab
