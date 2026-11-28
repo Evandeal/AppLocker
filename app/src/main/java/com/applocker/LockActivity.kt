@@ -148,7 +148,7 @@ class LockActivity : FragmentActivity() {
         isAllCaps = false
         setTextColor(getColor(R.color.text_primary))
         background = getDrawable(R.drawable.bg_key)
-        setOnClickListener(action)
+setOnClickListener { action() }
         layoutParams = LinearLayout.LayoutParams(dp(68), dp(56)).apply {
             leftMargin = dp(8)
             rightMargin = dp(8)
